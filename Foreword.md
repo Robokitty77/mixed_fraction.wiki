@@ -17,7 +17,7 @@ Because of this, this library essentially ignores the existence of floats. They 
 
 Some operators and methods by definition must lose precision, such as the floor method. These are marked with @, and are explained in more depth in the "Loss of Precision" page.
 ### Efficiency
-Fractions has been built for usage in low resource environments. This means certain things - particularly, variable declaration and methods - are avoided. When possible, fractions will not call external functions in favor of resolving it with mathematics in scope. Fractions also avoid using loops, except where loops are the only reasonable efficient solution.
+Fractions has been built for usage in low resource environments. This means certain things - particularly, variable declaration in methods - are avoided. When possible, fractions will not call external functions in favor of resolving it with mathematics in scope. Fractions also avoid using loops, except where loops are the only reasonable efficient solution.
 
 In other words, large amounts of fractions should not be resource intensive on your program (within reason).
 ### #include
