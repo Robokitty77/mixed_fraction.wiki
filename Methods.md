@@ -109,7 +109,7 @@ All of these methods edit the current fraction, and return void.
 
 3. opposite  
 
-4. reduced  
+4. reduce  
 
 5. proper  
 
