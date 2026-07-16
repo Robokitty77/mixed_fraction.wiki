@@ -3,14 +3,14 @@ Some of the contents of this page will be information you could pick up fairly e
 To start with, the struct itself is intentionally minimal. There are three unsigned integers for the numerator, denominator, and whole portion, and I'll be referring to them as such. There is also a single boolean that determines the sign of the overall fraction- I'll be referring to it as the sign bool.  
 
 ## Constructors
-There are six different constructors.
+There are eight different constructors.
 1. Default constructor sets a fraction as equal to 0  
 Whole portion and numerator get set to 0, denominator is 1, sign bool is positive.  
-2. Takes an integer parameter, sets the whole portion to its value  
+2. Takes an integer or long parameter, sets the whole portion to its value  
 Numerator is set to 0, denominator is set to 1, sign bool is positive if the parameter is as well.  
 3. Similar to above, but takes an unsigned integer  
 Sign bool will always be set to positive.  
-4. Takes two or three integer parameters, sets the first to the numerator, second to the denominator, third to the whole number  
+4. Takes two or three integer or long parameters, sets the first to the numerator, second to the denominator, third to the whole number  
 Whole number defaults to 0 if not included.  
 Sign bool will be negative if the whole portion is below zero, and/or if the numerator OR denominator are below zero.  
 **Throws an invalid_argument exception if the denominator provided is zero.**  
@@ -73,13 +73,49 @@ Rounds the fractional portion up, setting the fraction equal to its mathematical
 If the fractional portion is less than one half, sets the fraction equal to its floor, and its ceiling otherwise.  
 
 ## Trait evaluation
-
+All of these methods are **const,** and they return bool.  
+1. isPositive  
+Returns true if the sign bool is positive, false otherwise.  
+2. isNegative  
+Returns true if the sign bool is negative, false otherwise.  
+3. isReduced  
+Returns true if the numerator and denominator do not share any factors, false otherwise.  
+4. isProper  
+Returns true if the numerator isn't greater than the denominator, false otherwise.  
+5. isImproper  
+Returns true if the numerator is greater than the denominator, false otherwise.  
 
 ## Trait emulation
+All of these methods are **const,** and they return a fraction object. 
+1. asPositive  
 
+2. asNegative  
+
+3. asOpposite  
+
+4. asReduced  
+
+5. asProper  
+
+6. asImproper  
+
+7. asInverted  
 
 ## Trait forcing
+All of these methods edit the current fraction, and return void. 
+1. positive  
 
+2. negative  
+
+3. opposite  
+
+4. reduced  
+
+5. proper  
+
+6. improper  
+
+7. invert  
 
 ## toString
 
