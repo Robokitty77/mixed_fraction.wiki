@@ -85,39 +85,60 @@ Returns true if the numerator isn't greater than the denominator, false otherwis
 5. isImproper  
 Returns true if the numerator is greater than the denominator, false otherwise.  
 
+Note: If you know for certain that you want your fraction to have a certain trait, just use the trait enforcing method. The reduction trio of methods are the roughest on runtime, but they contain protections to allow fractions to leave the method as soon as possible, catching most numerator and denominator pairs that don't need reduction.  
+
 ## Trait emulation
 All of these methods are **const,** and they return a fraction object. 
 1. asPositive  
-
+Returns an alternate version of the current fraction with a positive sign bool.  
 2. asNegative  
-
+Returns an alternate version of the current fraction with a negative sign bool.  
 3. asOpposite  
-
+Returns an alternate version of the current fraction with the opposite sign bool.  
 4. asReduced  
-
+Returns an alternate version of the current fraction that is reduced.  
 5. asProper  
-
+Returns an alternate version of the current fraction that is proper.  
+This method currently carries a risk of overflow.  
 6. asImproper  
-
+Returns an alternate version of the current fraction that is fully improper.  
+This method currently carries a risk of overflow.  
 7. asInverted  
+Returns an alternate version of the current fraction with the numerator and denominator swapped.  
+This method currently carries a risk of overflow.  
+To minimize this chance, the value gets split between the whole portion and the numerator.  
 
-## Trait forcing
+Note: These methods just create a copy and use the corresponding trait enforcing method. They're just an extra tool to help code look a little nicer.  
+
+## Trait enforcing
 All of these methods edit the current fraction, and return void. 
 1. positive  
-
+Edits the current fraction to have a positive sign bool.  
 2. negative  
-
+Edits the current fraction to have a negative sign bool.  
 3. opposite  
-
+Edits the current fraction to have the opposite sign bool.  
 4. reduce  
-
+Edits the current fraction to reduce its numerator and denominator.  
 5. proper  
-
+Edits the current fraction to shift its total value into the whole portion, leaving a minimal value in the numerator.  
+This method currently carries a risk of overflow.  
 6. improper  
-
+Edits the current fraction to shift its total value into the numerator, leaving nothing in the whole portion.  
+This method currently carries a risk of overflow.  
 7. invert  
+Edits the current fraction to swap its numerator and denominator values.  
+This method currently carries a risk of overflow.  
+To minimize this chance, the value gets split between the whole portion and the numerator.  
 
 ## toString
-
+Returns a string representation of the current fraction, and it is what the insertion operator uses. It returns a string in one of three formats:  
+"W", if the numerator contains a zero.  
+"N/D", if the whole portion contains a zero.  
+"W N/D", otherwise.  
+If the sign bool is currently negative, the first character in the string will be a dash (-).  
 
 ## LCD 
+Returns void, takes and edits two fraction pointer parameters.  
+After the function runs, the two fractions will have retained their overall values, but their denominators will be the same.  
+This function currently carries a risk of overflow.  
