@@ -157,10 +157,14 @@ A return value of zero on an operation `A % B` is often used to signify that B e
 # Other Operators  
 ***
 **long int()**  
+Functions identically to using .floored(), purely a differentiation of style.  
 ***
 **unsigned int()**  
+Functions nearly identically to .floored(), but returns an unsigned int. Exactly identical to using .asPositive().floored().  
 ***
 **bool()**  
+Dubiously even necessary, but added to facilitate some of my own testing.  
+Returns true if the fraction is not zero.  
 ***
 **=**  
 1. Signed Int  
