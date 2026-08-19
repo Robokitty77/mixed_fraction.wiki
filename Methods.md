@@ -31,15 +31,15 @@ Reassigns the denominator to be the given integer, sets sign bool to match its s
 **Throws an invalid_argument exception if the denominator provided is zero.**  
 
 ## Getters
-1. getWhole  
+1. whole  
 Returns the current whole portion, with a sign matching the overall fraction.  
-2. getNumerator  
+2. numerator  
 Returns the current numerator, with a sign matching the overall fraction.  
-3. getDenominator  
+3. denominator  
 Returns the current denominator, with a sign matching the overall fraction.  
-4. getProperNumerator  
+4. properNumerator  
 Returns the value the numerator would have if the fraction were proper, with a sign matching the overall fraction.  
-5. getImproperNumerator  
+5. improperNumerator  
 Returns the value the numerator would have if the fraction were improper, with a sign matching the overall fraction.  
 
 ## **@** Balancers  
