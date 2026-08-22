@@ -6,11 +6,14 @@ To start with, the struct itself is intentionally minimal. There are three unsig
 There are eight different constructors.
 1. Default constructor sets a fraction as equal to 0  
 Whole portion and numerator get set to 0, denominator is 1, sign bool is positive.  
-2. Takes an integer or long parameter, sets the whole portion to its value  
-Numerator is set to 0, denominator is set to 1, sign bool is positive if the parameter is as well.  
+2. Takes an integer or long parameter  
+Sets the whole portion to its value.  
+Numerator is set to 0, denominator is set to 1.  
+Sign bool set to match sign of parameter.    
 3. Similar to above, but takes an unsigned integer  
 Sign bool will always be set to positive.  
-4. Takes two or three integer or long parameters, sets the first to the numerator, second to the denominator, third to the whole number  
+4. Takes two or three integer or long parameters  
+Sets the first to the numerator, second to the denominator, third to the whole number.  
 Whole number defaults to 0 if not included.  
 Sign bool will be negative if the whole portion is below zero, and/or if the numerator OR denominator are below zero.  
 **Throws an invalid_argument exception if the denominator provided is zero.**  
@@ -18,7 +21,8 @@ Sign bool will be negative if the whole portion is below zero, and/or if the num
 Whole number defaults to 0 if not included.  
 Sign bool will always be set to positive.  
 **Throws an invalid_argument exception if the denominator provided is zero.**  
-6. Takes a fraction parameter, functions as a copy constructor  
+6. Takes a fraction parameter  
+Functions as a copy constructor.  
 All fields set to match that of parameter.  
 
 ## Setters
@@ -29,6 +33,8 @@ Reassigns the numerator to be the given integer, sets sign bool to match its sig
 3. setDenominator, takes 1 integer parameter  
 Reassigns the denominator to be the given integer, sets sign bool to match its sign.  
 **Throws an invalid_argument exception if the denominator provided is zero.**  
+
+All 3 have alternate versions in which the parameter is an unsigned integer. Those versions assign based on magnitude alone, and will leave the sign bool untouched.
 
 ## Getters
 1. whole  
@@ -43,14 +49,15 @@ Returns the value the numerator would have if the fraction were proper, with a s
 Returns the value the numerator would have if the fraction were improper, with a sign matching the overall fraction.  
 
 ## **@** Balancers  
-These methods will definitively change the requested variable, and will attempt to keep the overall value of the fraction the same while doing so. If this is not possible (i.e. incompatible signs, or value of parameter higher than fraction net value), the fraction will favor rounding down, and return false after this is completed. 
+These methods **will** definitively change the requested variable, and will *attempt* to keep the overall value of the fraction the same while doing so. If this is not possible (i.e. incompatible signs, or value of parameter higher than fraction net value), the fraction will favor rounding down, and return false after this is completed.  
+If altering the requested variable did **not** result in the net value having to change, the fraction has "stayed true" to its original value and thus will return true.  
 1. **@** balanceWholeAs, takes 1 integer parameter  
 Changes the whole portion to the parameter, adding to or subtracting from the numerator to maintain the value.  
 2. **@** balanceNumeratorAs, takes 1 integer parameter  
 Changes the numerator to the parameter, adding to or subtracting from the whole portion to maintain the value.  
 3. **@** balanceDenominatorAs, takes 1 integer parameter  
 Changes the denominator to the parameter, multiplying or dividing the numerator to maintain the value.  
-Important note: This method uses a binary search to figure out the closest fractional representation in cases where precision must be lost. While the bounds are restricted as much as possible, runtime can get dragged out in fractions with particularly high numerators. Due to the nature of binary searching, this method is also a bit more intense on memory usage.  
+Important note: This method uses a sort of binary search to figure out the closest fractional representation in cases where precision must be lost. While the bounds are restricted as much as possible, runtime can get dragged out in fractions with particularly high numerators. Due to the nature of binary searching, this control flow is also a bit more intense on memory usage.  
 **Throws an invalid_argument exception if the denominator provided is zero.**  
 
 All 3 have alternate versions in which the parameter is an unsigned integer. Those versions calculate based on magnitude alone, leaving the sign of the fraction out of the math entirely. The logic is otherwise entirely identical. 
@@ -83,7 +90,7 @@ Returns true if the numerator and denominator do not share any factors, false ot
 4. isProper  
 Returns true if the numerator isn't greater than the denominator, false otherwise.  
 5. isImproper  
-Returns true if the numerator is greater than the denominator, false otherwise.  
+Returns true if the numerator is greater than or equal to the denominator, false otherwise.  
 
 Note: If you know for certain that you want your fraction to have a certain trait, just use the trait enforcing method. The reduction trio of methods are the roughest on runtime, but they contain protections to allow fractions to leave the method as soon as possible, catching most numerator and denominator pairs that don't need reduction.  
 
@@ -130,6 +137,9 @@ This method currently carries a risk of overflow.
 Edits the current fraction to swap its numerator and denominator values.  
 This method currently carries a risk of overflow.  
 To minimize this chance, the value gets split between the whole portion and the numerator.  
+
+As stated before, .reduce() is going to be the biggest drag to runtime, because it was truly impossible to implement without a loop. Specifically, its worst-case runtime will happen if a fraction with a numerator and denominator consisting of a prime number and a smaller even number attempts to reduce. This will result in a runtime of O(n/2), in which n is said smaller even number.  
+Notably, .isReduced() shares a worst-case runtime under the same conditions, which is the reason for the disclaimer above. Calling .reduce() only if .isReduced() returns false won't actually prevent those worst cases and will only serve to make cases that *can* be reduced take up more runtime.  
 
 ## toString
 Returns a string representation of the current fraction, and it is what the insertion operator uses. It returns a string in one of three formats:  
